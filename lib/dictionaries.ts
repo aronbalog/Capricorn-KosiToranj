@@ -85,7 +85,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     hero: {
       location: "Rijeka · Hrvatska",
       titleCoffee: "Kava",
-      titleLounge: "i lounge",
+      titleLounge: "& Lounge",
       tagline: "od jutra — do noći",
       body: "Urbani lounge u staklu gdje precizni espresso susreće tamno svjetlo, smjeli mural i šum grada s one strane stakla.",
       exploreSpace: "Istražite prostor",

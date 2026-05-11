@@ -132,10 +132,21 @@ export function HomePage({ dict, locale }: { dict: Dictionary; locale: Locale })
               {dict.hero.location}
             </p>
             <h1 className="font-display text-4xl font-extrabold leading-[0.95] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl">
-              <span className="block">{dict.hero.titleCoffee}</span>
-              <span className="mt-1 block bg-gradient-to-r from-white via-zinc-200 to-zinc-500 bg-clip-text text-transparent">
-                {dict.hero.titleLounge}
-              </span>
+              {locale === "hr" ? (
+                <>
+                  <span>{dict.hero.titleCoffee}</span>{" "}
+                  <span className="bg-gradient-to-r from-white via-zinc-200 to-zinc-500 bg-clip-text text-transparent">
+                    {dict.hero.titleLounge}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="block">{dict.hero.titleCoffee}</span>
+                  <span className="mt-1 block bg-gradient-to-r from-white via-zinc-200 to-zinc-500 bg-clip-text text-transparent">
+                    {dict.hero.titleLounge}
+                  </span>
+                </>
+              )}
             </h1>
             <p className="font-accent mt-4 text-2xl text-zinc-300 sm:text-3xl md:text-4xl">{dict.hero.tagline}</p>
             <p className="mt-6 max-w-lg text-sm leading-relaxed text-mist sm:text-base">{dict.hero.body}</p>
