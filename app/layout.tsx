@@ -1,43 +1,55 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { Caveat, Geist, Syne } from "next/font/google";
+import { dictionaries } from "@/lib/dictionaries";
+import { LOCALE_COOKIE, parseLocale } from "@/lib/locale";
 import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
 });
 
 const syne = Syne({
   variable: "--font-syne",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600", "700", "800"],
 });
 
 const caveat = Caveat({
   variable: "--font-caveat",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["500", "600", "700"],
 });
 
-export const metadata: Metadata = {
-  title: "Kosi Toranj Coffee & Lounge bar | Rijeka",
-  description:
-    "Coffee & lounge in the heart of Rijeka. Hausbrandt Place of Excellence. Daytime coffee, evening lounge.",
-  openGraph: {
-    title: "Kosi Toranj Coffee & Lounge bar",
-    description: "Futuristic lounge energy, classic coffee craft — Rijeka.",
-    type: "website",
-    locale: "en_HR",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const cookieStore = await cookies();
+  const locale = parseLocale(cookieStore.get(LOCALE_COOKIE)?.value);
+  const { meta } = dictionaries[locale];
 
-export default function RootLayout({
+  return {
+    title: meta.title,
+    description: meta.description,
+    openGraph: {
+      title: meta.title,
+      description: meta.description,
+      type: "website",
+      locale: locale === "hr" ? "hr_HR" : "en_US",
+    },
+  };
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cookieStore = await cookies();
+  const locale = parseLocale(cookieStore.get(LOCALE_COOKIE)?.value);
+  const htmlLang = locale === "hr" ? "hr" : "en";
+
   return (
-    <html lang="en" className={`${geistSans.variable} ${syne.variable} ${caveat.variable}`}>
+    <html lang={htmlLang} className={`${geistSans.variable} ${syne.variable} ${caveat.variable}`}>
       <body className="min-h-screen font-sans">{children}</body>
     </html>
   );
