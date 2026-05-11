@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-accent: var(--font-caveat), cursive;
+
+  --color-void: #050508;
+  --color-surface: #0c0c10;
+  --color-ember: #ff5c1a;
+  --color-ember-dim: #c2410c;
+  --color-ion: #22d3ee;
+  --color-mist: #94a3b8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-void text-zinc-100 antialiased;
+  background-image:
+    radial-gradient(ellipse 120% 80% at 50% -30%, rgba(255, 92, 26, 0.18), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 20%, rgba(34, 211, 238, 0.06), transparent 50%),
+    linear-gradient(180deg, #050508 0%, #08080d 40%, #050508 100%);
+}
+
+::selection {
+  background: rgba(255, 92, 26, 0.35);
+  color: #fff;
+}
+
+.glass-panel {
+  @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+}
+
+.glow-ember {
+  box-shadow:
+    0 0 40px rgba(255, 92, 26, 0.25),
+    0 0 80px rgba(255, 92, 26, 0.08);
+}
+
+.glow-ion {
+  box-shadow: 0 0 30px rgba(34, 211, 238, 0.2);
+}
+
+.grid-fade {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 100%);
+}
+
+@keyframes float-line {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-6px) rotate(1deg);
+    opacity: 0.7;
+  }
+}
+
+.animate-float-line {
+  animation: float-line 8s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}

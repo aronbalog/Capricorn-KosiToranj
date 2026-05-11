@@ -1,0 +1,6 @@
+---
+pid: 20080
+cwd: |
+  C:\Users\aronb\Developer\CapricornProjects\KosiToranjCoffee
+---
+PS C:\Users\aronb\Developer\CapricornProjects\KosiToranjCoffee>
